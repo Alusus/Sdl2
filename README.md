@@ -47,7 +47,7 @@ Using Alusus Package Manager (APM):
 
 ```
 import "Apm.alusus";
-Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
+Apm.importPackage("Alusus/Sdl2@1.0", "Sdl.alusus");
 ```
 
 ## Usage
@@ -57,19 +57,19 @@ Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
 ```
 import "Srl/Console.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
+Apm.importPackage("Alusus/Sdl2@1.0", "Sdl.alusus");
 
 // Initialize SDL
 Sdl.init(Sdl.INIT_VIDEO);
 
 // Create window
-def window: ptr[Sdl.Window] = Sdl.Window.create("My Game", 0, 0, 800, 600, 0);
+var window: ptr[Sdl.Window] = Sdl.Window.create("My Game", 0, 0, 800, 600, 0);
 
 // Create renderer
-def renderer: ptr[Sdl.Renderer] = Sdl.Renderer.create(window, -1, Sdl.Renderer.Flags.ACCELERATED);
+var renderer: ptr[Sdl.Renderer] = Sdl.Renderer.create(window, -1, Sdl.Renderer.Flags.ACCELERATED);
 
 // Main loop
-def running: Bool = true;
+var running: Bool = true;
 def event: Sdl.Event;
 
 while running {
@@ -96,7 +96,7 @@ while running {
 Sdl.Img.init(Sdl.Img.INIT_PNG);
 
 // Load texture
-def texture: ptr[Sdl.Texture] = Sdl.Img.loadTexture(renderer, "image.png");
+var texture: ptr[Sdl.Texture] = Sdl.Img.loadTexture(renderer, "image.png");
 
 // Render texture
 def destRect: Sdl.Rect(100, 100, 200, 200);
@@ -110,11 +110,11 @@ Sdl.Renderer.copy(renderer, texture, 0, destRect~ptr);
 Sdl.Audio.init(44100, Sdl.Audio.Format.DEFAULT, 2, 2048);
 
 // Load and play music
-def music: ptr[Sdl.Audio.Music] = Sdl.Audio.loadMusic("song.ogg");
+var music: ptr[Sdl.Audio.Music] = Sdl.Audio.loadMusic("song.ogg");
 Sdl.Audio.play(music, -1); // -1 = loop forever
 
 // Load and play sound effect
-def sound: ptr[Sdl.Audio.Sound] = Sdl.Audio.loadWav("effect.wav");
+var sound: ptr[Sdl.Audio.Sound] = Sdl.Audio.loadWav("effect.wav");
 Sdl.Audio.play(-1, sound, 0, -1); // Play on first available channel
 ```
 
@@ -125,7 +125,7 @@ Sdl.Audio.play(-1, sound, 0, -1); // Play on first available channel
 Sdl.Text.init();
 
 // Open font
-def font: ptr[Sdl.Text.Font] = Sdl.Text.openFont("font.ttf", 24);
+var font: ptr[Sdl.Text.Font] = Sdl.Text.openFont("font.ttf", 24);
 
 // Render text
 def color: Sdl.Color(255, 255, 255, 255);
@@ -139,7 +139,7 @@ Sdl.Text.renderText("مرحبا بالعالم", color~ptr, font, 1, 100, 100, r
 
 ```
 // Get keyboard state
-def keyStates: ptr[array[Word[8]]] = Sdl.Keyboard.getState(0);
+var keyStates: ptr[array[Word[8]]] = Sdl.Keyboard.getState(0);
 
 // Check specific keys
 if keyStates~cnt(Sdl.Keyboard.ScanCode.SPACE) != 0 {
@@ -153,7 +153,7 @@ if keyStates~cnt(Sdl.Keyboard.ScanCode.SPACE) != 0 {
 // Get mouse state
 def x: Int;
 def y: Int;
-def buttons: Word = Sdl.Mouse.getState(x~ptr, y~ptr);
+var buttons: Word = Sdl.Mouse.getState(x~ptr, y~ptr);
 ```
 
 ## Examples

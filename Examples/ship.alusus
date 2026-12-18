@@ -2,8 +2,8 @@ import "Srl/Console.alusus";
 import "Srl/System.alusus";
 import "Srl/Fs.alusus";
 import "Apm.alusus";
-import "Spp";
-Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
+import "compiler";
+Apm.importPackage("Alusus/Sdl2@1.0", "Sdl.alusus");
 
 @expname[exit] function exit (status: Int);
 
@@ -44,7 +44,7 @@ preprocess {
   }
 }
 
-def window: ptr[Sdl.Window] = Sdl.Window.create("Shooter 01", 0, 0, 1280, 720, 0);
+var window: ptr[Sdl.Window] = Sdl.Window.create("Shooter 01", 0, 0, 1280, 720, 0);
 if window == 0 {
   Srl.Console.print("SDL window creation failed.\n");
   exit(1);
@@ -197,7 +197,7 @@ function main {
       if event.eventType == Sdl.Event.QUIT exit(0);
     };
 
-    def keyStates: ptr[array[Word[8]]] = Sdl.Keyboard.getState(0);
+    var keyStates: ptr[array[Word[8]]] = Sdl.Keyboard.getState(0);
     if keyStates~cnt(Sdl.Keyboard.ScanCode.RIGHT) != 0 { ++x(0) };
     if keyStates~cnt(Sdl.Keyboard.ScanCode.LEFT) != 0 { --x(0) };
     if keyStates~cnt(Sdl.Keyboard.ScanCode.DOWN) != 0 { ++y(0) };

@@ -49,14 +49,14 @@ brew install sdl2 sdl2_image sdl2_mixer sdl2_gfx
 
 ```
 اشمل "مـحا"؛
-مـحا.استورد_ملف("Alusus/Sdl2", "طـوب.أسس")؛
+مـحا.اشمل_حزمة("Alusus/Sdl2@1.0"، "طـوب.أسس")؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm.alusus";
-Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
+Apm.importPackage("Alusus/Sdl2@1.0", "Sdl.alusus");
 ```
 
 </div>
@@ -68,26 +68,26 @@ Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
 ```
 اشمل "مـتم/طـرفية"؛
 اشمل "مـحا"؛
-مـحا.استورد_ملف("Alusus/Sdl2", "طـوب.أسس")؛
+مـحا.اشمل_حزمة("Alusus/Sdl2@1.0"، "طـوب.أسس")؛
 
 // تهيئة طوب
 طـوب.هيئ(طـوب._تهيئة_مرئيات_)؛
 
 // إنشاء نافذة
-عرف نافذة: مؤشر[طـوب.نـافذة] = طـوب.نـافذة.أنشئ("لعبتي", 0, 0, 800, 600, 0)؛
+متغير نافذة: مؤشر[طـوب.نـافذة] = طـوب.نـافذة.أنشئ("لعبتي", 0, 0, 800, 600, 0)؛
 
 // إنشاء رسام
-عرف رسام: مؤشر[طـوب.رسـام] = طـوب.رسـام.أنشئ(نافذة, 1-, طـوب.رسـام.عـلامات._مسرع_)؛
+متغير رسام: مؤشر[طـوب.رسـام] = طـوب.رسـام.أنشئ(نافذة, 1-, طـوب.رسـام.عـلامات._مسرع_)؛
 
 // الحلقة الرئيسية
-عرف مستمر: ثـنائي = صحيح؛
+متغير مستمر: ثـنائي = صحيح؛
 عرف حدث: طـوب.حـدث؛
 
 بينما مستمر {
     // معالجة الأحداث
     بينما طـوب.استشعر_حدث(حدث~مؤشر) != 0 {
         إذا حدث.نوع == طـوب.حـدث._خروج_ {
-            مستمر = خطأ؛
+            مستمر = لا؛
         }
     }
 
@@ -105,19 +105,19 @@ Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
 ```
 import "Srl/Console.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Sdl2@0.2", "Sdl.alusus");
+Apm.importPackage("Alusus/Sdl2@1.0", "Sdl.alusus");
 
 // Initialize SDL
 Sdl.init(Sdl.INIT_VIDEO);
 
 // Create window
-def window: ptr[Sdl.Window] = Sdl.Window.create("My Game", 0, 0, 800, 600, 0);
+var window: ptr[Sdl.Window] = Sdl.Window.create("My Game", 0, 0, 800, 600, 0);
 
 // Create renderer
-def renderer: ptr[Sdl.Renderer] = Sdl.Renderer.create(window, -1, Sdl.Renderer.Flags.ACCELERATED);
+var renderer: ptr[Sdl.Renderer] = Sdl.Renderer.create(window, -1, Sdl.Renderer.Flags.ACCELERATED);
 
 // Main loop
-def running: Bool = true;
+var running: Bool = true;
 def event: Sdl.Event;
 
 while running {
@@ -146,7 +146,7 @@ while running {
 طـوب.صـورة.هيئ(طـوب.صـورة._تهيئة_بنج_)؛
 
 // تحميل نقش
-عرف نقش: مؤشر[طـوب.نـقش] = طـوب.صـورة.حمل_نقش(رسام, "صورة.png")؛
+متغير نقش: مؤشر[طـوب.نـقش] = طـوب.صـورة.حمل_نقش(رسام, "صورة.png")؛
 
 // رسم النقش
 عرف مستطيل_الوجهة: طـوب.مـستطيل(100, 100, 200, 200)؛
@@ -160,7 +160,7 @@ while running {
 Sdl.Img.init(Sdl.Img.INIT_PNG);
 
 // Load texture
-def texture: ptr[Sdl.Texture] = Sdl.Img.loadTexture(renderer, "image.png");
+var texture: ptr[Sdl.Texture] = Sdl.Img.loadTexture(renderer, "image.png");
 
 // Render texture
 def destRect: Sdl.Rect(100, 100, 200, 200);
@@ -176,11 +176,11 @@ Sdl.Renderer.copy(renderer, texture, 0, destRect~ptr);
 طـوب.سـمعي.هيئ(44100, طـوب.سـمعي.بـنية._مبدئي_, 2, 2048)؛
 
 // تحميل وتشغيل موسيقى
-عرف موسيقى: مؤشر[طـوب.سـمعي.مـوسيقى] = طـوب.سـمعي.حمل_موسيقى("أغنية.ogg")؛
+متغير موسيقى: مؤشر[طـوب.سـمعي.مـوسيقى] = طـوب.سـمعي.حمل_موسيقى("أغنية.ogg")؛
 طـوب.سـمعي.شغل(موسيقى, 1-)؛ // -1 = تكرار للأبد
 
 // تحميل وتشغيل مؤثر صوتي
-عرف صوت: مؤشر[طـوب.سـمعي.صـوت] = طـوب.سـمعي.حمل_صوت("مؤثر.wav")؛
+متغير صوت: مؤشر[طـوب.سـمعي.صـوت] = طـوب.سـمعي.حمل_صوت("مؤثر.wav")؛
 طـوب.سـمعي.شغل(1-, صوت, 0, 1-)؛ // التشغيل على أول قناة متاحة
 ```
 
@@ -191,11 +191,11 @@ Sdl.Renderer.copy(renderer, texture, 0, destRect~ptr);
 Sdl.Audio.init(44100, Sdl.Audio.Format.DEFAULT, 2, 2048);
 
 // Load and play music
-def music: ptr[Sdl.Audio.Music] = Sdl.Audio.loadMusic("song.ogg");
+var music: ptr[Sdl.Audio.Music] = Sdl.Audio.loadMusic("song.ogg");
 Sdl.Audio.play(music, -1); // -1 = loop forever
 
 // Load and play sound effect
-def sound: ptr[Sdl.Audio.Sound] = Sdl.Audio.loadWav("effect.wav");
+var sound: ptr[Sdl.Audio.Sound] = Sdl.Audio.loadWav("effect.wav");
 Sdl.Audio.play(-1, sound, 0, -1); // Play on first available channel
 ```
 
@@ -208,7 +208,7 @@ Sdl.Audio.play(-1, sound, 0, -1); // Play on first available channel
 طـوب.كـتابة.هيئ()؛
 
 // فتح خط
-عرف خط: مؤشر[طـوب.كـتابة.خـط] = طـوب.كـتابة.افتح_خط("خط.ttf", 24)؛
+متغير خط: مؤشر[طـوب.كـتابة.خـط] = طـوب.كـتابة.افتح_خط("خط.ttf", 24)؛
 
 // رسم نص إنجليزي
 عرف لون: طـوب.لـون(255, 255, 255, 255)؛
@@ -225,7 +225,7 @@ Sdl.Audio.play(-1, sound, 0, -1); // Play on first available channel
 Sdl.Text.init();
 
 // Open font
-def font: ptr[Sdl.Text.Font] = Sdl.Text.openFont("font.ttf", 24);
+var font: ptr[Sdl.Text.Font] = Sdl.Text.openFont("font.ttf", 24);
 
 // Render English text
 def color: Sdl.Color(255, 255, 255, 255);
@@ -241,7 +241,7 @@ Sdl.Text.renderText("مرحباً بالعالم", color~ptr, font, 1, 100, 100,
 
 ```
 // الحصول على حالة لوحة المفاتيح
-عرف حالات_المفاتيح: مؤشر[مصفوفة[كلمة[8]]] = طـوب.لـوح_المفاتيح.هات_الحالة(0)؛
+متغير حالات_المفاتيح: مؤشر[مصفوفة[كلمة[8]]] = طـوب.لـوح_المفاتيح.هات_الحالة(0)؛
 
 // فحص مفاتيح محددة
 إذا حالات_المفاتيح~محتوى(طـوب.لـوح_المفاتيح.كـود_المسح.SPACE) != 0 {
@@ -253,7 +253,7 @@ Sdl.Text.renderText("مرحباً بالعالم", color~ptr, font, 1, 100, 100,
 
 ```
 // Get keyboard state
-def keyStates: ptr[array[Word[8]]] = Sdl.Keyboard.getState(0);
+var keyStates: ptr[array[Word[8]]] = Sdl.Keyboard.getState(0);
 
 // Check specific keys
 if keyStates~cnt(Sdl.Keyboard.ScanCode.SPACE) != 0 {
@@ -269,7 +269,7 @@ if keyStates~cnt(Sdl.Keyboard.ScanCode.SPACE) != 0 {
 // الحصول على حالة الفأرة
 عرف س: صحيح؛
 عرف ص: صحيح؛
-عرف أزرار: كلمة = طـوب.فـأرة.هات_الحالة(س~مؤشر, ص~مؤشر)؛
+متغير أزرار: كلمة = طـوب.فـأرة.هات_الحالة(س~مؤشر, ص~مؤشر)؛
 ```
 
 <div dir=ltr>
@@ -278,7 +278,7 @@ if keyStates~cnt(Sdl.Keyboard.ScanCode.SPACE) != 0 {
 // Get mouse state
 def x: Int;
 def y: Int;
-def buttons: Word = Sdl.Mouse.getState(x~ptr, y~ptr);
+var buttons: Word = Sdl.Mouse.getState(x~ptr, y~ptr);
 ```
 
 </div>

@@ -19,7 +19,7 @@
 
 import "Srl/srl";
 import "Srl/String";
-import "Core";
+import "compiler";
 
 import "libSDL2-2.0.so.0" or "libSDL2-2.0.0.dylib";
 import "libSDL2_image-2.0.so.0" or "libSDL2_image-2.0.0.dylib";
